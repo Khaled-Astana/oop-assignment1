@@ -1,7 +1,16 @@
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello, Cinema!");
-        System.out.println("Hello Khaled");
-        System.out.println("hi");
+
+        MovieTicket m1 = new MovieTicket("Khaled" , 1 );
+
+        System.out.println(m1);
+
+//        try {
+//           System.out.println( m1.getMovieName());
+//       }
+//       catch (IllegalArgumentException e){
+//           System.out.println("Rejected : " + e.getMessage());
+//       }
+
     }
 }
