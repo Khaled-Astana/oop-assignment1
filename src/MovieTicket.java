@@ -77,6 +77,36 @@ public class MovieTicket {
         this.price=price;
     }
 
+
+    public boolean Book() {
+        if (booked) {
+            return false;
+        } else {
+            this.booked = true;
+            return true;
+        }
+    }
+
+        public boolean cancel () {
+            if (booked) {
+                this.booked = false;
+                return true;
+            } else {
+                return false;
+            }
+
+        }
+
+    public void applyDiscount(double percent){
+        if (percent <=0 || percent >= 100){
+            throw new IllegalArgumentException("Discount must be between 0 and 100");
+        }else{
+            double discount = this.price * percent/100;
+            double newPrice = this.price - discount;
+            setPrice(newPrice);
+        }
+    }
+
     @Override
     public String toString() {
         return "Ticket #" + id
@@ -85,4 +115,7 @@ public class MovieTicket {
                 + " | Price: " + price + " KZT"
                 + " | Booked: " + (booked ? "Yes" : "No");
     }
+
+
+
 }
