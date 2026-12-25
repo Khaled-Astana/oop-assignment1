@@ -72,4 +72,31 @@ public class Cinema {
         }
         return null;
     }
+
+    public boolean removBuId(long id){
+        for (int x =0 ; x < count ; x++){
+            if (tickets[x].getId()==id){
+               for (int y = x ; y < count-1  ; y++){
+                   tickets[y] = tickets[y + 1];
+               }
+                   tickets[count - 1] = null;
+                   count -- ;
+                   return true;
+
+            }
+        }
+        return false ;
+    }
+
+    public double averagePrice() {
+        if (isEmpty()) {
+            return 0.0;
+        }
+        double sum = 0;
+        for (int i = 0; i < count; i++) {
+            sum += tickets[i].getPrice();
+        }
+        return sum / count;
+    }
+
 }
